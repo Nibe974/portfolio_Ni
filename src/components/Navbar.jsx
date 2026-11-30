@@ -3,13 +3,13 @@ import { Link, NavLink } from 'react-router-dom'
 export default function Navbar() {
   return (
     <header className="site-header">
-      <Link to="/" className="wordmark" aria-label="Ni home">
-        ni<span>.</span>
+      <Link to="/" className="wordmark" aria-label="Nihal B home">
+        NIHAL B.
       </Link>
+      <a className="nav-work" href="/#projects">WORK</a>
       <nav className="main-nav" aria-label="Main navigation">
-        <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/about">About</NavLink>
-        <NavLink to="/contact">Contact</NavLink>
+        <NavLink to="/about">ABOUT</NavLink>
+        <NavLink to="/contact">CONTACT</NavLink>
       </nav>
     </header>
   )

@@ -1,6 +1,6 @@
-# Ni — portfolio
+# Nihal B. — portfolio
 
-A playful, responsive portfolio built with React, Vite, React Three Fiber, Drei, Three.js, Framer Motion and React Router.
+A responsive portfolio for visual artist Nihal B., built with React, Vite, Framer Motion and React Router.
 
 ## Get started
 
@@ -24,8 +24,8 @@ The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing-pa
 ## Personalize
 
 - Update the display name and social/email placeholders in `src/components/Navbar.jsx` and `src/pages/Contact.jsx`.
-- The white/black/pink/yellow design tokens and responsive layout are in `src/styles/global.css`.
+- The yellow/black/pink design tokens and responsive layout are in `src/styles/global.css`.
 - The cursor trail uses a small WebGL feedback shader. It automatically turns itself off for touch devices and reduced-motion preferences.
-- If WebGL is unavailable, the home page shows a friendly fallback and keeps the full project list available to keyboard and assistive-technology users.
+- The landing illustration moves into place, pauses, and rotates in 3D. Reduced-motion preferences display it without animation.
 
 Replace `hello@example.com` and the generic social URLs before publishing. The contact form opens the visitor’s email app; it does not send data to a server.

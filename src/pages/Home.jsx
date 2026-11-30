@@ -29,14 +29,15 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
         >
-          <p className="eyebrow"><span className="status-dot" /> INDEPENDENT DESIGNER & DEVELOPER</p>
-          <h1 id="home-title">Good work.<br />Slightly <span className="hand-underline">unexpected.</span></h1>
-          <p className="hero-description">I turn ambitious ideas into useful, human things for the web. Usually with fewer meetings.</p>
-          <p className="hero-nudge">Meet the cast. Browse the work. <span aria-hidden="true">↘</span></p>
+          <h1 id="home-title" className="artist-name">Nihal B.</h1>
+          <a className="hero-scroll" href="#projects">SCROLL DOWN <span aria-hidden="true">↓</span></a>
         </motion.div>
 
         <ArtworkHero />
-        <p className="home-footnote">A little sketch of three people, given some room to move. The work is just below.</p>
+        <div className="artist-hero-footer" aria-hidden="true">
+          <span>VISUAL ARTIST & DESIGNER</span>
+          <span>SELECTED WORK — 2026</span>
+        </div>
       </section>
 
       <motion.section
@@ -48,8 +49,8 @@ export default function Home() {
         transition={{ duration: 0.55 }}
       >
         <div className="project-index-heading">
-          <p className="eyebrow">A FEW THINGS I’VE MADE</p>
-          <h2 id="project-index-title">The work <span>↘</span></h2>
+          <p className="eyebrow">DRAWINGS, IDEAS & DIGITAL WORLDS</p>
+          <h2 id="project-index-title">Selected work <span>↘</span></h2>
         </div>
         <div className="project-index-grid">
           {projects.map((project, index) => (
@@ -60,8 +61,11 @@ export default function Home() {
               onClick={(event) => enterProject(project, { x: event.clientX, y: event.clientY })}
             >
               <span className="project-index-number">0{index + 1}</span>
-              <span className="project-index-name">{project.title}</span>
-              <span className="project-index-arrow" aria-hidden="true">↗</span>
+              <img className="project-index-image" src={project.thumbnail} alt="" loading="lazy" />
+              <span className="project-index-label">
+                <span className="project-index-name">{project.title}</span>
+                <span className="project-index-arrow" aria-hidden="true">↗</span>
+              </span>
             </button>
           ))}
         </div>

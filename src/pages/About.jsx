@@ -12,7 +12,7 @@ export default function About() {
       <motion.div className="about-intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
         <p className="eyebrow"><span className="status-dot" /> A LITTLE ABOUT ME</p>
         <h1>Curious by nature.<br /><span>Particular about pixels.</span></h1>
-        <p className="about-lede">I’m Ni, an independent designer and developer who likes making digital things feel a little more human. I move between strategy, design and code—because the interesting bits usually happen in between.</p>
+        <p className="about-lede">I’m Nihal, an independent designer and visual artist who likes making digital things feel a little more human. I move between visual ideas and code—because the interesting bits usually happen in between.</p>
       </motion.div>
 
       <motion.section className="about-photo-section" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
