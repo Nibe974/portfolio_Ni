@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import ProjectSphere from '../components/ProjectSphere'
+import ArtworkHero from '../components/ArtworkHero'
 import { projects } from '../data/projects'
 
 export default function Home() {
@@ -32,18 +32,41 @@ export default function Home() {
           <p className="eyebrow"><span className="status-dot" /> INDEPENDENT DESIGNER & DEVELOPER</p>
           <h1 id="home-title">Good work.<br />Slightly <span className="hand-underline">unexpected.</span></h1>
           <p className="hero-description">I turn ambitious ideas into useful, human things for the web. Usually with fewer meetings.</p>
-          <p className="hero-nudge">Spin it. Click it. Hire me. <span aria-hidden="true">↘</span></p>
+          <p className="hero-nudge">Meet the cast. Browse the work. <span aria-hidden="true">↘</span></p>
         </motion.div>
 
-        <div className="sphere-stage">
-          <div className="sphere-orbit orbit-one" aria-hidden="true" />
-          <div className="sphere-orbit orbit-two" aria-hidden="true" />
-          <ProjectSphere onSelect={enterProject} />
-          <span className="orbit-note note-top" aria-hidden="true">8 IDEAS, ONE SPHERE</span>
-          <span className="orbit-note note-bottom" aria-hidden="true">DRAG TO EXPLORE ↗</span>
-        </div>
-        <p className="home-footnote">A small collection of things I made with curiosity and an unreasonable number of browser tabs.</p>
+        <ArtworkHero />
+        <p className="home-footnote">A little sketch of three people, given some room to move. The work is just below.</p>
       </section>
+
+      <motion.section
+        className="project-index"
+        aria-labelledby="project-index-title"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.55 }}
+      >
+        <div className="project-index-heading">
+          <p className="eyebrow">A FEW THINGS I’VE MADE</p>
+          <h2 id="project-index-title">The work <span>↘</span></h2>
+        </div>
+        <div className="project-index-grid">
+          {projects.map((project, index) => (
+            <button
+              className="project-index-item"
+              type="button"
+              key={project.id}
+              onClick={(event) => enterProject(project, { x: event.clientX, y: event.clientY })}
+            >
+              <span className="project-index-number">0{index + 1}</span>
+              <span className="project-index-name">{project.title}</span>
+              <span className="project-index-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      </motion.section>
+
       {entering && (
         <motion.div
           className="project-reveal"

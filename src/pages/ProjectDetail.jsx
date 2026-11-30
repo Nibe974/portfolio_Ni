@@ -25,7 +25,7 @@ export default function ProjectDetail() {
       <main className="not-found page-shell">
         <p className="eyebrow">404 — NOT A PROJECT (YET)</p>
         <h1>Well, this is awkward.</h1>
-        <Link className="text-link" to="/">Back to the sphere <span>↗</span></Link>
+        <Link className="text-link" to="/">Back to all projects <span>↗</span></Link>
       </main>
     )
   }
@@ -41,7 +41,7 @@ export default function ProjectDetail() {
         aria-hidden="true"
       />
       <motion.div variants={reveal} initial="hidden" animate="show" className="detail-heading">
-        <Link to="/" className="back-link"><span aria-hidden="true">←</span> Back to the sphere</Link>
+        <Link to="/" className="back-link"><span aria-hidden="true">←</span> Back to all projects</Link>
         <p className="eyebrow">{project.id} / SELECTED WORK / {project.year}</p>
         <h1>{project.title}<span className="title-period">.</span></h1>
         <p className="detail-intro">{project.description}</p>

@@ -19,7 +19,7 @@ Import this repository in Vercel and deploy. The project uses Vite's defaults: `
 
 Edit the eight entries in `src/data/projects.js`. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `liveUrl`, `githubUrl`, `role`, `year`, `stack`, and `features`. Replace the placeholder links, copy and generated SVG illustrations with your project details.
 
-The reusable project page lives in `src/pages/ProjectDetail.jsx`; the interactive sphere and its screen-reader/keyboard project list are in `src/components/ProjectSphere.jsx`.
+The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing-page sketch is `public/images/three-people-sketch.png`, and its movement is styled in `src/styles/global.css`.
 
 ## Personalize
 
