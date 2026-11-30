@@ -24,7 +24,7 @@ The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing-pa
 ## Personalize
 
 - Update the display name and social/email placeholders in `src/components/Navbar.jsx` and `src/pages/Contact.jsx`.
-- The yellow/black/pink design tokens and responsive layout are in `src/styles/global.css`.
+- The white canvas, black typography, pink/yellow highlights, and responsive layout are in `src/styles/global.css`.
 - The cursor trail uses a small WebGL feedback shader. It automatically turns itself off for touch devices and reduced-motion preferences.
 - The landing illustration moves into place, pauses, and rotates in 3D. Reduced-motion preferences display it without animation.
 

@@ -1,11 +1,11 @@
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #0a0a0a;
-  background: #d6cd55;
+  background: #fff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --ink: #0a0a0a;
-  --paper: #d6cd55;
+  --paper: #fff;
   --muted: rgba(10, 10, 10, .58);
   --line: rgba(10, 10, 10, .24);
   --pink: #ff2e93;
@@ -57,7 +57,8 @@ img { display: block; max-width: 100%; }
 .status-dot, .availability-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--pink); vertical-align: 1px; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { font-family: var(--display); }
-.artist-name { width: 100%; margin: 9px 0 0; font-size: clamp(52px, 26vw, 440px); font-weight: 400; letter-spacing: -.085em; line-height: .82; text-align: center; text-transform: uppercase; white-space: nowrap; }
+.artist-name { width: 100%; margin: 9px 0 0; font-size: clamp(52px, 22vw, 440px); font-weight: 300; letter-spacing: -.065em; line-height: .82; text-align: center; text-transform: uppercase; white-space: nowrap; transform: scaleX(.98); transform-origin: center; transition: letter-spacing .45s cubic-bezier(.2, .7, .2, 1), transform .45s cubic-bezier(.2, .7, .2, 1); }
+.artist-name:hover, .artist-name:focus-visible { letter-spacing: -.005em; transform: scaleX(1.02); }
 .hero-scroll { display: block; width: max-content; margin: 19px auto 0; color: var(--muted); font: 600 9px/1 var(--display); letter-spacing: .13em; }
 .hero-scroll span { display: inline-block; transition: transform .2s ease; }
 .hero-scroll:hover span { transform: translateY(3px); }
@@ -213,7 +214,7 @@ body.has-fluid-cursor .cursor-dot { display: block; }
 
 @media (max-width: 900px) {
   .home-hero { padding-right: 2vw; padding-left: 2vw; }
-  .artist-name { font-size: clamp(76px, 26vw, 390px); }
+  .artist-name { font-size: clamp(76px, 22vw, 390px); }
   .artwork-stage { width: min(72vw, 640px); }
   .project-index { width: calc(100% - 56px); }
   .project-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
