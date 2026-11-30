@@ -11,11 +11,9 @@ npm run dev
 
 Create a production build with `npm run build`, or preview one with `npm run preview`.
 
-## Deploy to GitHub Pages
+## Deploy to Vercel
 
-The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`. Before the first deployment, open the repository settings and choose **Pages → Build and deployment → Source → GitHub Actions**. After that one-time change, pushes to `main` build the site and publish `dist/` automatically. The site URL is `https://nibe974.github.io/portfolio_Ni/`.
-
-The Pages build sets the Vite base path for this repository and uses hash-based routes, so direct navigation and refreshes work without a custom 404 redirect.
+Import this repository in Vercel and deploy. The project uses Vite's defaults: `npm run build` for the build command and `dist` for the output directory. `vercel.json` supplies the SPA rewrite so direct visits and refreshes on routes such as `/about` and `/project/project-one` load correctly.
 
 ## Projects
 
