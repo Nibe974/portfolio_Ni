@@ -88,4 +88,19 @@ export const projects = [
     year: '2024',
     stack: ['Poster design', 'Collage', 'Typography', 'Graphic design'],
   },
+  {
+    id: '05',
+    slug: 'the-dance',
+    title: 'The Dance',
+    description: 'A dance between 2 individuals, there is tension, friction, intimacy, resistance and what it all collages into is a graceful motions of abstraction.',
+    thumbnail: '/images/projects/the-dance/dance-01.jpeg',
+    images: [
+      '/images/projects/the-dance/dance-01.jpeg',
+      '/images/projects/the-dance/dance-02.jpeg',
+      '/images/projects/the-dance/dance-03.jpeg',
+      '/images/projects/the-dance/dance-04.jpeg',
+    ],
+    video: '/images/projects/the-dance/the-dance.mp4',
+    year: '2026',
+  },
 ]

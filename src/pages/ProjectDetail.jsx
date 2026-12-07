@@ -57,6 +57,28 @@ export default function ProjectDetail() {
         )}
       </ImageLightbox>
 
+      {project.video && (
+        <motion.section
+          className="project-video"
+          aria-label={`${project.title} video`}
+          variants={reveal}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.16 }}
+        >
+          <video
+            aria-label={`${project.title} project video`}
+            controls
+            playsInline
+            preload="metadata"
+            poster={project.thumbnail}
+          >
+            <source src={project.video} type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+        </motion.section>
+      )}
+
       {(project.liveUrl || project.githubUrl || project.behanceUrl) && (
         <div className="project-links">
           {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Visit the live site <span>↗</span></a>}
