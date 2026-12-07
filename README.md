@@ -17,14 +17,14 @@ Import this repository in Vercel and deploy. The project uses Vite's defaults: `
 
 ## Projects
 
-Edit the eight entries in `src/data/projects.js`. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `liveUrl`, `githubUrl`, `role`, `year`, `stack`, and `features`. Replace the placeholder links, copy and generated SVG illustrations with your project details.
+Add projects to the array in `src/data/projects.js`. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `liveUrl`, `githubUrl`, `role`, `year`, `stack`, and `features`. The projects index uses each project's description and gallery images; clicking any image opens its project page.
 
 The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing-page sketch is `public/images/three-people-sketch.png`, and its movement is styled in `src/styles/global.css`.
 
 ## Personalize
 
 - Update the display name and social/email placeholders in `src/components/Navbar.jsx` and `src/pages/Contact.jsx`.
-- The white canvas, black typography, pink/yellow highlights, and responsive layout are in `src/styles/global.css`.
+- The white canvas, blue typography, restrained accent colors, and responsive layout are in `src/styles/global.css`.
 - The cursor trail uses a small WebGL feedback shader. It automatically turns itself off for touch devices and reduced-motion preferences.
 - The landing illustration moves into place, pauses, and rotates in 3D. Reduced-motion preferences display it without animation.
 

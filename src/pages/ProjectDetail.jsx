@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 
@@ -10,15 +10,12 @@ const reveal = {
 
 export default function ProjectDetail() {
   const { slug } = useParams()
-  const location = useLocation()
   const projectIndex = projects.findIndex((project) => project.slug === slug)
   const project = projects[projectIndex]
-  const nextProject = projects[(projectIndex + 1) % projects.length]
-  const accent = location.state?.accent || (projectIndex % 2 ? '#FFD60A' : '#FF2E93')
-  const origin = location.state?.origin || { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-  const originPoint = `${origin.x}px ${origin.y}px`
 
-  useEffect(() => window.scrollTo({ top: 0, behavior: 'instant' }), [slug])
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [slug])
 
   if (!project) {
     return (
@@ -32,14 +29,6 @@ export default function ProjectDetail() {
 
   return (
     <main className="detail-page page-shell">
-      <motion.div
-        className="detail-reveal"
-        initial={{ clipPath: `circle(0px at ${originPoint})` }}
-        animate={{ clipPath: `circle(150% at ${originPoint})`, opacity: [1, 1, 0] }}
-        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        style={{ backgroundColor: accent }}
-        aria-hidden="true"
-      />
       <motion.div variants={reveal} initial="hidden" animate="show" className="detail-heading">
         <Link to="/" className="back-link"><span aria-hidden="true">←</span> Back to all projects</Link>
         <p className="eyebrow">{project.id} / SELECTED WORK / {project.year}</p>
@@ -81,10 +70,12 @@ export default function ProjectDetail() {
         <a className="button button-outline" href={project.githubUrl} target="_blank" rel="noreferrer">Peek at the code <span>↗</span></a>
       </div>
 
-      <Link to={`/project/${nextProject.slug}`} className="next-project">
-        <span className="eyebrow">NEXT UP / {nextProject.id}</span>
-        <span className="next-title">{nextProject.title}<span> ↗</span></span>
-      </Link>
+      {projects.length > 1 && (
+        <Link to={`/project/${projects[(projectIndex + 1) % projects.length].slug}`} className="next-project">
+          <span className="eyebrow">NEXT PROJECT</span>
+          <span className="next-title">{projects[(projectIndex + 1) % projects.length].title}<span> ↗</span></span>
+        </Link>
+      )}
     </main>
   )
 }

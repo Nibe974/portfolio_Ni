@@ -1,25 +1,9 @@
-import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ArtworkHero from '../components/ArtworkHero'
 import { projects } from '../data/projects'
 
 export default function Home() {
-  const navigate = useNavigate()
-  const [entering, setEntering] = useState(null)
-  const timer = useRef()
-
-  const enterProject = (project, origin) => {
-    if (entering) return
-    const projectIndex = projects.findIndex((entry) => entry.id === project.id)
-    const accent = projectIndex % 2 ? '#FFD60A' : '#FF2E93'
-    const revealOrigin = origin || { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-    setEntering({ project, accent, origin: revealOrigin })
-    timer.current = window.setTimeout(() => {
-      navigate(`/project/${project.slug}`, { state: { accent, origin: revealOrigin } })
-    }, 620)
-  }
-
   return (
     <main className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
@@ -42,6 +26,7 @@ export default function Home() {
 
       <motion.section
         className="project-index"
+        id="projects"
         aria-labelledby="project-index-title"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -49,38 +34,41 @@ export default function Home() {
         transition={{ duration: 0.55 }}
       >
         <div className="project-index-heading">
-          <p className="eyebrow">DRAWINGS, IDEAS & DIGITAL WORLDS</p>
-          <h2 id="project-index-title">Selected work <span>↘</span></h2>
+          <div>
+            <p className="eyebrow">PROJECTS INDEX</p>
+            <h2 id="project-index-title">Selected work</h2>
+          </div>
+          <span className="project-count">01 — 01</span>
         </div>
-        <div className="project-index-grid">
-          {projects.map((project, index) => (
-            <button
-              className="project-index-item"
-              type="button"
-              key={project.id}
-              onClick={(event) => enterProject(project, { x: event.clientX, y: event.clientY })}
-            >
-              <span className="project-index-number">0{index + 1}</span>
-              <img className="project-index-image" src={project.thumbnail} alt="" loading="lazy" />
-              <span className="project-index-label">
-                <span className="project-index-name">{project.title}</span>
-                <span className="project-index-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-          ))}
-        </div>
+        {projects.map((project) => (
+          <article className="project-entry" key={project.id}>
+            <div className="project-entry-info">
+              <p className="project-entry-title">{project.title}</p>
+              <p className="project-entry-year">{project.year}</p>
+              <p className="project-entry-description">{project.description}</p>
+              <Link className="project-entry-open" to={`/project/${project.slug}`}>
+                View project <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+            <div className="project-entry-gallery" aria-label={`${project.title} illustrations`}>
+              {project.images.map((image, imageIndex) => (
+                <Link
+                  className="project-image-link"
+                  to={`/project/${project.slug}`}
+                  key={image}
+                  aria-label={`Open ${project.title}, illustration ${imageIndex + 1}`}
+                >
+                  <img
+                    src={image}
+                    alt={`${project.title}, illustration ${imageIndex + 1}`}
+                    loading="lazy"
+                  />
+                </Link>
+              ))}
+            </div>
+          </article>
+        ))}
       </motion.section>
-
-      {entering && (
-        <motion.div
-          className="project-reveal"
-          initial={{ clipPath: `circle(0px at ${entering.origin.x}px ${entering.origin.y}px)` }}
-          animate={{ clipPath: `circle(150% at ${entering.origin.x}px ${entering.origin.y}px)` }}
-          transition={{ duration: 0.62, ease: [0.76, 0, 0.24, 1] }}
-          style={{ backgroundColor: entering.accent }}
-          aria-hidden="true"
-        />
-      )}
     </main>
   )
 }
