@@ -72,4 +72,20 @@ export const projects = [
     year: '2025',
     stack: ['Procreate', 'Illustration', 'Digital art'],
   },
+  {
+    id: '04',
+    slug: 'spiti-valley-collage',
+    title: 'Spiti Valley Collage',
+    description: 'A collage-based poster series capturing the landscape and visual character of Spiti Valley.',
+    thumbnail: '/images/projects/spiti-valley-collage/spiti-01.webp',
+    images: [
+      '/images/projects/spiti-valley-collage/spiti-01.webp',
+      '/images/projects/spiti-valley-collage/spiti-02.webp',
+      '/images/projects/spiti-valley-collage/spiti-03.webp',
+    ],
+    behanceUrl: 'https://www.behance.net/gallery/189199743/Spiti-Valley-Collage',
+    role: 'Poster design & collage',
+    year: '2024',
+    stack: ['Poster design', 'Collage', 'Typography', 'Graphic design'],
+  },
 ]
