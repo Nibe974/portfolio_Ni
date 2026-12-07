@@ -28,21 +28,12 @@ export default function ProjectDetail() {
   }
 
   return (
-    <main className="detail-page page-shell">
+    <main className={`detail-page page-shell project-${project.slug}`}>
       <motion.div variants={reveal} initial="hidden" animate="show" className="detail-heading">
         <Link to="/" className="back-link"><span aria-hidden="true">←</span> Back to all projects</Link>
         <p className="eyebrow">{project.id} / SELECTED WORK / {project.year}</p>
         <h1>{project.title}<span className="title-period">.</span></h1>
-        <p className="detail-intro">{project.description}</p>
-        <div className="project-meta">
-          <div><span className="meta-label">MY ROLE</span><strong>{project.role}</strong></div>
-          <div><span className="meta-label">TOOLS &amp; MEDIUM</span><div className="tag-list">{project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
-        </div>
       </motion.div>
-
-      <motion.figure className="detail-hero-image" variants={reveal} initial="hidden" animate="show" transition={{ delay: 0.12 }}>
-        <img src={project.thumbnail} alt={`Cover image from ${project.title}`} />
-      </motion.figure>
 
       <motion.section className="gallery" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.16 }}>
         <div className="gallery-grid">

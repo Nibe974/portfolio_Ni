@@ -6,16 +6,10 @@ import { projects } from '../data/projects'
 export default function Home() {
   return (
     <main className="home-page">
-      <section className="home-hero" aria-labelledby="home-title">
-        <motion.div
-          className="hero-copy"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-        >
-          <h1 id="home-title" className="artist-name">Nihal B.</h1>
+      <section className="home-hero" aria-label="Landing illustration">
+        <div className="hero-copy">
           <a className="hero-scroll" href="#projects">SCROLL DOWN <span aria-hidden="true">↓</span></a>
-        </motion.div>
+        </div>
 
         <ArtworkHero />
         <div className="artist-hero-footer" aria-hidden="true">
@@ -36,7 +30,7 @@ export default function Home() {
         <div className="project-index-heading">
           <div>
             <p className="eyebrow">PROJECTS INDEX</p>
-            <h2 id="project-index-title">Selected work</h2>
+            <h1 id="project-index-title">Selected work</h1>
           </div>
           <span className="project-count">01 — {String(projects.length).padStart(2, '0')}</span>
         </div>

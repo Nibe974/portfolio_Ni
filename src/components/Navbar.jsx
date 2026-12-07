@@ -1,9 +1,8 @@
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 
 export default function Navbar() {
   return (
     <header className="site-header">
-      <Link to="/" className="wordmark" aria-label="Nihal B home">Nihal<br />B.</Link>
       <nav className="main-nav" aria-label="Main navigation">
         <a className="nav-item" href="/#projects"><span>Work</span><small>Projects index</small></a>
         <NavLink className="nav-item" to="/about"><span>Portfolio</span><small>Studio work</small></NavLink>

@@ -19,12 +19,12 @@ Import this repository in Vercel and deploy. The project uses Vite's defaults: `
 
 Add projects to the array in `src/data/projects.js`. Store artwork in `public/images/projects/<slug>/` and reference it with a root-relative path. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `role`, `year`, and `stack`; `liveUrl`, `githubUrl`, and `behanceUrl` are optional. The projects index uses each project's description and gallery images; clicking any image opens its project page.
 
-The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing illustration is `public/images/projects/me-and-the-blues/blues-01.webp`, and its movement is styled in `src/styles/global.css`.
+The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing illustration is `public/images/projects/me-and-the-blues/blues-01.webp`; it is displayed as a stable, enlarged square crop.
 
 ## Personalize
 
 - Update the display name and social/email placeholders in `src/components/Navbar.jsx` and `src/pages/Contact.jsx`.
 - The white canvas, blue typography, restrained accent colors, and responsive layout are in `src/styles/global.css`.
-- The landing illustration moves into place, pauses, and rotates in 3D. Reduced-motion preferences display it without animation.
+- The landing illustration remains static so the artwork stays clearly visible.
 
 Replace `hello@example.com` and the generic social URLs before publishing. The contact form opens the visitor’s email app; it does not send data to a server.
