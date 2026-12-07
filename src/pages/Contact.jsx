@@ -32,9 +32,9 @@ export default function Contact() {
           <div className="availability-note"><span className="availability-dot" /> AVAILABLE FOR SELECT PROJECTS <span className="aside-sparkle">✳</span></div>
           <p className="aside-label">OR FIND ME AROUND THE INTERNET</p>
           <div className="social-links">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-            <a href="mailto:hello@example.com">Email <span>↗</span></a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="mailto:hello@example.com">Email</a>
           </div>
           <p className="contact-time">Usually replies within a couple of working days.<br />Occasionally while making tea.</p>
         </aside>

@@ -38,7 +38,7 @@ export default function Home() {
             <p className="eyebrow">PROJECTS INDEX</p>
             <h2 id="project-index-title">Selected work</h2>
           </div>
-          <span className="project-count">01 — 01</span>
+          <span className="project-count">01 — {String(projects.length).padStart(2, '0')}</span>
         </div>
         {projects.map((project) => (
           <article className="project-entry" key={project.id}>
@@ -50,17 +50,17 @@ export default function Home() {
                 View project <span aria-hidden="true">↗</span>
               </Link>
             </div>
-            <div className="project-entry-gallery" aria-label={`${project.title} illustrations`}>
+            <div className="project-entry-gallery" aria-label={`${project.title} images`}>
               {project.images.map((image, imageIndex) => (
                 <Link
                   className="project-image-link"
                   to={`/project/${project.slug}`}
                   key={image}
-                  aria-label={`Open ${project.title}, illustration ${imageIndex + 1}`}
+                  aria-label={`Open ${project.title}, image ${imageIndex + 1}`}
                 >
                   <img
                     src={image}
-                    alt={`${project.title}, illustration ${imageIndex + 1}`}
+                    alt={`${project.title}, image ${imageIndex + 1}`}
                     loading="lazy"
                   />
                 </Link>

@@ -37,7 +37,7 @@ export default function About() {
           {skills.map((group) => (
             <div className="skill-group" key={group.title}>
               <h3>{group.title}</h3>
-              <ul>{group.items.map((skill) => <li key={skill}>{skill}<span>↗</span></li>)}</ul>
+              <ul>{group.items.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             </div>
           ))}
         </div>

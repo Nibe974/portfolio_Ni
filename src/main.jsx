@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
-import FluidCursor from './components/FluidCursor'
 import Home from './pages/Home'
 import Loading from './components/Loading'
 import './styles/global.css'
@@ -17,7 +16,6 @@ function AppRoutes() {
 
   return (
     <>
-      <FluidCursor />
       <Navbar />
       <AnimatePresence mode="wait">
         <Suspense fallback={<Loading />}>

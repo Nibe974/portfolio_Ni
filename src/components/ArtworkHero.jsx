@@ -6,8 +6,8 @@ export default function ArtworkHero() {
           <div className="artwork-revolve">
             <img
               className="artwork-image"
-              src="/images/three-people-sketch.png"
-              alt="A hand-drawn sketch of three people"
+              src="/images/projects/me-and-the-blues/blues-01.webp"
+              alt="Blue figures arranged in a circle on a white background"
             />
           </div>
         </div>

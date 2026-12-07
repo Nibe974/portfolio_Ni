@@ -36,44 +36,36 @@ export default function ProjectDetail() {
         <p className="detail-intro">{project.description}</p>
         <div className="project-meta">
           <div><span className="meta-label">MY ROLE</span><strong>{project.role}</strong></div>
-          <div><span className="meta-label">BUILT WITH</span><div className="tag-list">{project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
+          <div><span className="meta-label">TOOLS &amp; MEDIUM</span><div className="tag-list">{project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}</div></div>
         </div>
       </motion.div>
 
       <motion.figure className="detail-hero-image" variants={reveal} initial="hidden" animate="show" transition={{ delay: 0.12 }}>
-        <img src={project.thumbnail} alt={`Illustration representing ${project.title}`} />
-        <figcaption>{project.title.toUpperCase()} — A WORK IN PROGRESS (FOR NOW)</figcaption>
+        <img src={project.thumbnail} alt={`Cover image from ${project.title}`} />
       </motion.figure>
 
-      <motion.section className="detail-content" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }}>
-        <div className="detail-section-title"><p className="eyebrow">THE GOOD STUFF</p><h2>Small details.<br />Big difference.</h2></div>
-        <ul className="feature-list">
-          {project.features.map((feature, index) => (
-            <li key={feature}><span>0{index + 1}</span><p>{feature}</p><span aria-hidden="true">↗</span></li>
-          ))}
-        </ul>
-      </motion.section>
-
       <motion.section className="gallery" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.16 }}>
-        <div className="gallery-heading"><p className="eyebrow">A CLOSER LOOK</p><span>SCROLLING IS A FEATURE</span></div>
         <div className="gallery-grid">
           {project.images.map((image, index) => (
             <figure className={`gallery-image gallery-image-${index + 1}`} key={`${project.id}-${index}`}>
-              <img src={image} alt={`${project.title} project view ${index + 1}`} loading="lazy" />
+              <img src={image} alt={`${project.title}, image ${index + 1}`} loading="lazy" />
             </figure>
           ))}
         </div>
       </motion.section>
 
-      <div className="project-links">
-        <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Visit the live site <span>↗</span></a>
-        <a className="button button-outline" href={project.githubUrl} target="_blank" rel="noreferrer">Peek at the code <span>↗</span></a>
-      </div>
+      {(project.liveUrl || project.githubUrl || project.behanceUrl) && (
+        <div className="project-links">
+          {project.liveUrl && <a className="button button-dark" href={project.liveUrl} target="_blank" rel="noreferrer">Visit the live site <span>↗</span></a>}
+          {project.githubUrl && <a className="button button-outline" href={project.githubUrl} target="_blank" rel="noreferrer">Peek at the code <span>↗</span></a>}
+          {project.behanceUrl && <a className="button button-outline" href={project.behanceUrl} target="_blank" rel="noreferrer">View on Behance <span>↗</span></a>}
+        </div>
+      )}
 
       {projects.length > 1 && (
         <Link to={`/project/${projects[(projectIndex + 1) % projects.length].slug}`} className="next-project">
           <span className="eyebrow">NEXT PROJECT</span>
-          <span className="next-title">{projects[(projectIndex + 1) % projects.length].title}<span> ↗</span></span>
+          <span className="next-title">{projects[(projectIndex + 1) % projects.length].title}</span>
         </Link>
       )}
     </main>
