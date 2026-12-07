@@ -70,8 +70,10 @@ h1, h2, h3 { font-family: var(--display); }
 .project-entry-open { display: inline-flex; gap: 8px; align-items: center; margin-top: 8px; color: var(--ink); font-size: 10px; }
 .project-entry-open span { transition: transform .2s ease; }
 .project-entry-open:hover span { transform: translate(2px, -2px); }
-.project-entry-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 14px; }
-.project-image-link { display: grid; min-width: 0; aspect-ratio: .88; place-items: center; overflow: hidden; }
+.project-entry-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 8px; }
+.project-entry.project-visual-campaign .project-entry-gallery { gap: 8px; }
+.project-image-link { display: grid; min-width: 0; aspect-ratio: .88; place-items: center; overflow: hidden; border: 0; padding: 0; background: transparent; color: inherit; cursor: default; }
+.project-entry.project-visual-campaign .project-image-link { aspect-ratio: 16 / 9; }
 .project-image-link img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
 .project-image-link:hover img, .project-image-link:focus-visible img { transform: scale(1.035); }
 .artist-hero-footer { position: absolute; right: clamp(18px, 2vw, 32px); bottom: 20px; left: clamp(18px, 2vw, 32px); display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .1em; }
@@ -89,9 +91,21 @@ h1, h2, h3 { font-family: var(--display); }
 .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .project-visual-campaign .gallery-grid { gap: 8px; }
 .gallery-image { margin: 0; }
+.gallery-image-trigger { display: grid; width: 100%; place-items: center; border: 0; padding: 0; background: transparent; cursor: default; }
+.gallery-image-trigger img { transition: transform .25s ease; }
+.gallery-image-trigger:hover img { transform: scale(1.015); }
 .gallery-image:first-child { grid-column: span 2; }
 .gallery-image img { display: block; width: 100%; height: auto; object-fit: contain; }
 .gallery-image:first-child img { max-height: 560px; }
+.image-lightbox { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(255, 255, 255, .98); }
+.lightbox-frame { display: grid; width: min(74vw, 1060px); height: min(80vh, 760px); place-items: center; background: #000; }
+.lightbox-frame img { width: 90%; height: 86%; object-fit: contain; }
+.lightbox-close, .lightbox-arrow { position: fixed; z-index: 1; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .22); color: #fff; cursor: pointer; }
+.lightbox-close { top: 16px; right: 16px; font-size: 30px; line-height: 1; }
+.lightbox-arrow { top: 50%; font-size: 30px; line-height: 1; transform: translateY(-50%); }
+.lightbox-previous { left: 16px; }
+.lightbox-next { right: 16px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .project-links { display: flex; gap: 12px; padding: 14px 0 88px; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 23px; border: 1px solid var(--ink); border-radius: 3px; padding: 0 19px; font-size: 11px; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .button:hover { box-shadow: 4px 4px 0 var(--yellow); transform: translate(-2px, -2px); }
@@ -186,6 +200,11 @@ h1, h2, h3 { font-family: var(--display); }
   .project-entry-description { max-width: 330px; }
   .project-entry-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .project-image-link { aspect-ratio: 1; }
+  .lightbox-frame { width: calc(100vw - 64px); height: min(70vh, 600px); }
+  .lightbox-close, .lightbox-arrow { width: 36px; height: 36px; }
+  .lightbox-close { top: 12px; right: 12px; }
+  .lightbox-previous { left: 8px; }
+  .lightbox-next { right: 8px; }
   .page-shell { width: calc(100% - 48px); padding-top: 119px; padding-bottom: 70px; }
   .back-link { margin-bottom: 46px; }
   .detail-heading h1 { font-size: clamp(57px, 15vw, 95px); }

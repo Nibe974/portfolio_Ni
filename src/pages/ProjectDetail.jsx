@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import ImageLightbox from '../components/ImageLightbox'
 import { projects } from '../data/projects'
 
 const reveal = {
@@ -35,15 +36,26 @@ export default function ProjectDetail() {
         <h1>{project.title}<span className="title-period">.</span></h1>
       </motion.div>
 
-      <motion.section className="gallery" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.16 }}>
-        <div className="gallery-grid">
-          {project.images.map((image, index) => (
-            <figure className={`gallery-image gallery-image-${index + 1}`} key={`${project.id}-${index}`}>
-              <img src={image} alt={`${project.title}, image ${index + 1}`} loading="lazy" />
-            </figure>
-          ))}
-        </div>
-      </motion.section>
+      <ImageLightbox title={project.title} images={project.images}>
+        {(openImage) => (
+          <motion.section className="gallery" variants={reveal} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.16 }}>
+            <div className="gallery-grid">
+              {project.images.map((image, index) => (
+                <figure className={`gallery-image gallery-image-${index + 1}`} key={`${project.id}-${index}`}>
+                  <button
+                    className="gallery-image-trigger"
+                    type="button"
+                    aria-label={`Open image ${index + 1} of ${project.images.length} from ${project.title}`}
+                    onClick={(event) => openImage(index, event)}
+                  >
+                    <img src={image} alt={`${project.title}, image ${index + 1}`} loading="lazy" />
+                  </button>
+                </figure>
+              ))}
+            </div>
+          </motion.section>
+        )}
+      </ImageLightbox>
 
       {(project.liveUrl || project.githubUrl || project.behanceUrl) && (
         <div className="project-links">

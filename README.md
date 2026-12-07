@@ -17,7 +17,7 @@ Import this repository in Vercel and deploy. The project uses Vite's defaults: `
 
 ## Projects
 
-Add projects to the array in `src/data/projects.js`. Store artwork in `public/images/projects/<slug>/` and reference it with a root-relative path. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `role`, `year`, and `stack`; `liveUrl`, `githubUrl`, and `behanceUrl` are optional. The projects index uses each project's description and gallery images; clicking any image opens its project page.
+Add projects to the array in `src/data/projects.js`. Store artwork in `public/images/projects/<slug>/` and reference it with a root-relative path. Each entry includes an `id`, `slug`, `title`, `description`, `thumbnail`, `images`, `role`, `year`, and `stack`; `liveUrl`, `githubUrl`, and `behanceUrl` are optional. Project thumbnails and detail-page images open in a full-screen viewer with previous/next controls; use the “View project” link to open the detail page.
 
 The reusable project page lives in `src/pages/ProjectDetail.jsx`. The landing illustration is `public/images/projects/me-and-the-blues/blues-01.webp`; it is displayed as a stable, enlarged square crop.
 

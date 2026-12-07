@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ArtworkHero from '../components/ArtworkHero'
+import ImageLightbox from '../components/ImageLightbox'
 import { projects } from '../data/projects'
 
 export default function Home() {
@@ -35,7 +36,7 @@ export default function Home() {
           <span className="project-count">01 — {String(projects.length).padStart(2, '0')}</span>
         </div>
         {projects.map((project) => (
-          <article className="project-entry" key={project.id}>
+          <article className={`project-entry project-${project.slug}`} key={project.id}>
             <div className="project-entry-info">
               <p className="project-entry-title">{project.title}</p>
               <p className="project-entry-year">{project.year}</p>
@@ -44,22 +45,27 @@ export default function Home() {
                 View project <span aria-hidden="true">↗</span>
               </Link>
             </div>
-            <div className="project-entry-gallery" aria-label={`${project.title} images`}>
-              {project.images.map((image, imageIndex) => (
-                <Link
-                  className="project-image-link"
-                  to={`/project/${project.slug}`}
-                  key={image}
-                  aria-label={`Open ${project.title}, image ${imageIndex + 1}`}
-                >
-                  <img
-                    src={image}
-                    alt={`${project.title}, image ${imageIndex + 1}`}
-                    loading="lazy"
-                  />
-                </Link>
-              ))}
-            </div>
+            <ImageLightbox title={project.title} images={project.images}>
+              {(openImage) => (
+                <div className="project-entry-gallery" aria-label={`${project.title} images`}>
+                  {project.images.map((image, imageIndex) => (
+                    <button
+                      className="project-image-link"
+                      type="button"
+                      key={image}
+                      aria-label={`Open ${project.title}, image ${imageIndex + 1}`}
+                      onClick={(event) => openImage(imageIndex, event)}
+                    >
+                      <img
+                        src={image}
+                        alt={`${project.title}, image ${imageIndex + 1}`}
+                        loading="lazy"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </ImageLightbox>
           </article>
         ))}
       </motion.section>
