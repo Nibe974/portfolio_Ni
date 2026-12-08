@@ -73,9 +73,13 @@ h1, h2, h3 { font-family: var(--display); }
 .project-entry-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 8px; }
 .project-entry.project-visual-campaign .project-entry-gallery { gap: 8px; }
 .project-entry.project-beautiful-sloths .project-entry-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.project-image-link { display: grid; min-width: 0; aspect-ratio: .88; place-items: center; overflow: hidden; border: 0; padding: 0; background: transparent; color: inherit; cursor: default; }
+.project-entry.project-me-and-the-blues .project-entry-gallery, .project-entry.project-spiti-valley-collage .project-entry-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-image-link { position: relative; display: block; min-width: 0; aspect-ratio: .88; overflow: hidden; border: 0; padding: 0; background: transparent; color: inherit; cursor: default; }
 .project-entry.project-visual-campaign .project-image-link { aspect-ratio: 16 / 9; }
-.project-image-link img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+.project-image-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
+.project-entry.project-me-and-the-blues .project-image-link img { object-fit: cover; }
+.project-entry.project-me-and-the-blues .project-image-link:nth-child(2) img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4) img { transform: scale(1.5); }
+.project-entry.project-me-and-the-blues .project-image-link:nth-child(2):hover img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(2):focus-visible img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4):hover img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4):focus-visible img { transform: scale(1.55); }
 .project-image-link:hover img, .project-image-link:focus-visible img { transform: scale(1.035); }
 .artist-hero-footer { position: absolute; right: clamp(18px, 2vw, 32px); bottom: 20px; left: clamp(18px, 2vw, 32px); display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .1em; }
 .page-shell { width: min(100% - 2 * clamp(24px, 9.5vw, 156px), 1170px); margin: 0 auto; padding: 150px 0 100px; }
@@ -205,6 +209,8 @@ h1, h2, h3 { font-family: var(--display); }
   .project-entry-description { max-width: 330px; }
   .project-entry-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .project-entry.project-beautiful-sloths .project-entry-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .project-entry.project-me-and-the-blues .project-entry-gallery, .project-entry.project-spiti-valley-collage .project-entry-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-entry.project-me-and-the-blues .project-image-link img { object-fit: contain; }
   .project-image-link { aspect-ratio: 1; }
   .lightbox-frame { width: calc(100vw - 48px); height: min(90vh, 820px); }
   .lightbox-close, .lightbox-arrow { width: 36px; height: 36px; }
