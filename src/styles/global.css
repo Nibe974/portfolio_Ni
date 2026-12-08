@@ -89,8 +89,6 @@ h1, h2, h3 { font-family: var(--display); }
 .back-link span { transition: transform .2s ease; }
 .back-link:hover span { transform: translateX(-4px); }
 .detail-heading .eyebrow { color: var(--muted); }
-.detail-heading h1 { margin: 20px 0 16px; font-size: clamp(66px, 12vw, 146px); letter-spacing: -.09em; line-height: .94; }
-.title-period { color: var(--ink); }
 .skills-section h2 { margin: 19px 0 0; font-size: clamp(40px, 6vw, 68px); letter-spacing: -.07em; line-height: .98; }
 .gallery { padding: 48px 0 95px; }
 .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -219,7 +217,6 @@ h1, h2, h3 { font-family: var(--display); }
   .lightbox-next { right: 8px; }
   .page-shell { width: calc(100% - 48px); padding-top: 119px; padding-bottom: 70px; }
   .back-link { margin-bottom: 46px; }
-  .detail-heading h1 { font-size: clamp(57px, 15vw, 95px); }
   .skills-section h2 { font-size: 54px; }
   .gallery { padding: 32px 0 65px; }
   .gallery-grid { gap: 8px; }

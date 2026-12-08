@@ -33,7 +33,6 @@ export default function ProjectDetail() {
       <motion.div variants={reveal} initial="hidden" animate="show" className="detail-heading">
         <Link to="/" className="back-link"><span aria-hidden="true">←</span> Back to all projects</Link>
         <p className="eyebrow">{project.id} / SELECTED WORK / {project.year}</p>
-        <h1>{project.title}<span className="title-period">.</span></h1>
       </motion.div>
 
       <ImageLightbox title={project.title} images={project.images}>
