@@ -25,7 +25,7 @@ export default function Home() {
         aria-labelledby="project-index-title"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.01 }}
         transition={{ duration: 0.55 }}
       >
         <div className="project-index-heading">
