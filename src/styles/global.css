@@ -81,6 +81,20 @@ h1, h2, h3 { font-family: var(--display); }
 .project-entry.project-me-and-the-blues .project-image-link:nth-child(2) img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4) img { transform: scale(1.5); }
 .project-entry.project-me-and-the-blues .project-image-link:nth-child(2):hover img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(2):focus-visible img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4):hover img, .project-entry.project-me-and-the-blues .project-image-link:nth-child(4):focus-visible img { transform: scale(1.55); }
 .project-image-link:hover img, .project-image-link:focus-visible img { transform: scale(1.035); }
+.illustration-cube-section { display: grid; justify-items: center; gap: 22px; padding: 28px 0 42px; border-bottom: 1px solid var(--line); }
+.illustration-cube-label, .illustration-cube-hint { margin: 0; color: var(--muted); font-size: 9px; letter-spacing: .04em; }
+.illustration-cube-stage { display: grid; width: 184px; height: 184px; place-items: center; perspective: 720px; }
+.illustration-cube-button { display: block; width: 184px; height: 184px; border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+.illustration-cube-button:focus-visible { outline: 2px solid var(--ink); outline-offset: 12px; }
+.illustration-cube { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.2, .7, .2, 1); }
+.illustration-cube-face { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border: 2px solid #0a0a0a; background: #fff; backface-visibility: hidden; }
+.illustration-cube-face img { display: block; width: 100%; height: 100%; padding: 12px; object-fit: contain; }
+.illustration-cube-face-front { transform: translateZ(92px); }
+.illustration-cube-face-right { transform: rotateY(90deg) translateZ(92px); }
+.illustration-cube-face-back { transform: rotateY(180deg) translateZ(92px); }
+.illustration-cube-face-left { transform: rotateY(-90deg) translateZ(92px); }
+.illustration-cube-face-top { transform: rotateX(90deg) translateZ(92px); }
+.illustration-cube-face-bottom { transform: rotateX(-90deg) translateZ(92px); }
 .artist-hero-footer { position: absolute; right: clamp(18px, 2vw, 32px); bottom: 20px; left: clamp(18px, 2vw, 32px); display: flex; justify-content: space-between; color: var(--muted); font-size: 8px; font-weight: 600; letter-spacing: .1em; }
 .page-shell { width: min(100% - 2 * clamp(24px, 9.5vw, 156px), 1170px); margin: 0 auto; padding: 150px 0 100px; }
 .detail-page { position: relative; overflow: hidden; }
@@ -210,6 +224,13 @@ h1, h2, h3 { font-family: var(--display); }
   .project-entry.project-me-and-the-blues .project-entry-gallery, .project-entry.project-spiti-valley-collage .project-entry-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-entry.project-me-and-the-blues .project-image-link img { object-fit: contain; }
   .project-image-link { aspect-ratio: 1; }
+  .illustration-cube-stage, .illustration-cube-button { width: 160px; height: 160px; }
+  .illustration-cube-face-front { transform: translateZ(80px); }
+  .illustration-cube-face-right { transform: rotateY(90deg) translateZ(80px); }
+  .illustration-cube-face-back { transform: rotateY(180deg) translateZ(80px); }
+  .illustration-cube-face-left { transform: rotateY(-90deg) translateZ(80px); }
+  .illustration-cube-face-top { transform: rotateX(90deg) translateZ(80px); }
+  .illustration-cube-face-bottom { transform: rotateX(-90deg) translateZ(80px); }
   .lightbox-frame { width: calc(100vw - 48px); height: min(90vh, 820px); }
   .lightbox-close, .lightbox-arrow { width: 36px; height: 36px; }
   .lightbox-close { top: 12px; right: 12px; }
