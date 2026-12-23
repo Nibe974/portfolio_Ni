@@ -71,7 +71,7 @@ export default function Home() {
               </ImageLightbox>
             </article>
             {project.id === '01' && (
-              <IllustrationCube images={project.images.slice(0, 6)} title={project.title} />
+              <IllustrationCube images={project.cubeImages} title={project.title} />
             )}
           </Fragment>
         ))}
